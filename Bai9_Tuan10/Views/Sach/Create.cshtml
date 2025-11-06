@@ -1,0 +1,47 @@
+﻿@model Bai9_Tuan10.Models.SACH
+
+@{
+    ViewBag.Title = "Thêm Sách Mới";
+}
+
+<h2>Thêm Sách Mới</h2>
+
+@using (Html.BeginForm("Create", "Sach", FormMethod.Post))
+{
+    <div class="form-group">
+        <label for="TenSach">Tên Sách</label>
+        @Html.TextBoxFor(m => m.TenSach, new { @class = "form-control", placeholder = "Nhập tên sách" })
+    </div>
+
+    <div class="form-group">
+        <label for="MoTa">Mô Tả</label>
+        @Html.TextAreaFor(m => m.MoTa, new { @class = "form-control", rows = 3, placeholder = "Mô tả nội dung sách" })
+    </div>
+
+    <div class="form-group">
+        <label for="GiaBan">Giá Bán</label>
+        @Html.TextBoxFor(m => m.GiaBan, new { @class = "form-control", placeholder = "Nhập giá bán (VND)" })
+    </div>
+
+    <hr />
+    <h4>Thông tin liên quan</h4>
+
+    <div class="form-group">
+        <label for="TenChuDe">Chủ Đề</label>
+        <input type="text" name="TenChuDe" class="form-control" placeholder="Nhập tên chủ đề" required />
+    </div>
+
+    <div class="form-group">
+        <label for="TenTacGia">Tác Giả</label>
+        <input type="text" name="TenTacGia" class="form-control" placeholder="Nhập tên tác giả" required />
+    </div>
+
+    <div class="form-group">
+        <label for="TenNhaXuatBan">Nhà Xuất Bản</label>
+        <input type="text" name="TenNhaXuatBan" class="form-control" placeholder="Nhập tên NXB" required />
+    </div>
+
+    <br />
+    <button type="submit" class="btn btn-success">Lưu Sách</button>
+    @Html.ActionLink("Quay lại", "Index", null, new { @class = "btn btn-secondary" })
+}

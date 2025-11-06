@@ -1,0 +1,21 @@
+﻿@model Bai9_Tuan10.Models.SACH
+
+@{
+    ViewBag.Title = "Chi tiết Sách";
+}
+
+<h2>Chi tiết Sách</h2>
+
+<div class="card p-3">
+    <h3>@Model.TenSach</h3>
+    <p><strong>Mô Tả:</strong> @Model.MoTa</p>
+    <p><strong>Giá Bán:</strong> @string.Format("{0:N0} VND", Model.GiaBan)</p>
+    <p><strong>Chủ Đề:</strong> @(Model.CHUDE != null ? Model.CHUDE.TenChuDe : "—")</p>
+    <p><strong>Tác Giả:</strong> @(Model.TACGIA != null ? Model.TACGIA.TenTacGia : "—")</p>
+    <p><strong>Nhà Xuất Bản:</strong> @(Model.NHAXUATBAN != null ? Model.NHAXUATBAN.TenNhaXuatBan : "—")</p>
+</div>
+
+<br />
+@Html.ActionLink("Sửa", "Edit", new { id = Model.IDSach }, new { @class = "btn btn-primary" })
+@Html.ActionLink("Xóa", "Delete", new { id = Model.IDSach }, new { @class = "btn btn-danger" })
+@Html.ActionLink("Quay lại", "Index", null, new { @class = "btn btn-secondary" })

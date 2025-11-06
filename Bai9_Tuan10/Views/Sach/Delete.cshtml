@@ -1,0 +1,20 @@
+﻿@model Bai9_Tuan10.Models.SACH
+
+@{
+    ViewBag.Title = "Xóa Sách";
+}
+
+<h2>Bạn có chắc muốn xóa sách này?</h2>
+
+<div class="alert alert-danger">
+    <h4>@Model.TenSach</h4>
+    <p><strong>Mô Tả:</strong> @Model.MoTa</p>
+    <p><strong>Giá Bán:</strong> @string.Format("{0:N0} VND", Model.GiaBan)</p>
+</div>
+
+@using (Html.BeginForm("Delete", "Sach", FormMethod.Post))
+{
+    @Html.HiddenFor(m => m.IDSach)
+    <button type="submit" class="btn btn-danger">Xóa</button>
+    @Html.ActionLink("Hủy", "Index", null, new { @class = "btn btn-secondary" })
+}
